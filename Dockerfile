@@ -14,7 +14,7 @@ WORKDIR /usr/src/app
 COPY Gemfile Gemfile.lock ./
 
 # Install bundler and dependencies
-RUN gem install bundler:2.6.3 && bundle _2.6.3_ install
+RUN gem install bundler:4.0.20 && bundle _4.0.20_ install
 
 # Expose port 4000 for Jekyll server
 EXPOSE 4000

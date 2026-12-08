@@ -24,23 +24,27 @@ When you are initially working your website, it is very useful to be able to pre
     brew install node
     gem install bundler
     ```
-1. Use Ruby 4.0 and Bundler 2.6.3 (the tested versions). Install Bundler with `gem install bundler -v 2.6.3` if needed.
+1. Use Ruby 4.0 and Bundler 4.0.20 (the tested versions). Install Bundler with `gem install bundler -v 4.0.20` if needed.
 1. Install the project dependencies locally:
     ```bash
-    bundle _2.6.3_ config set --local path vendor/bundle
-    bundle _2.6.3_ install
+    bundle _4.0.20_ config set --local path vendor/bundle
+    bundle _4.0.20_ install
     ```
     Keep `Gemfile.lock` so everyone uses the same dependency versions.
 1. Start the preview:
     ```bash
-    bundle _2.6.3_ exec jekyll serve --livereload --host 127.0.0.1
+    bundle _4.0.20_ exec jekyll serve --livereload --host 127.0.0.1
     ```
     Open <http://127.0.0.1:4000>. The server rebuilds when source files change; restart it after editing `_config.yml`. Press Ctrl+C to stop.
-1. To check a production build, run `bundle _2.6.3_ exec jekyll build`.
+1. To check a production build, run `bundle _4.0.20_ exec jekyll build`.
 
 This project uses Jekyll 4. In the GitHub repository's **Settings → Pages**, set **Source** to **GitHub Actions**. The workflow in `.github/workflows/pages.yml` builds pull requests and publishes pushes to `master`.
 
 If you are running on Linux it may be necessary to install some additional dependencies prior to being able to run locally: `sudo apt install build-essential gcc make`
+
+## Theme styles
+
+The bundled Breakpoint and Susy libraries still require Sass `@import` and its shared global scope. Only the `import` deprecation notice is suppressed in `_config.yml`; other warnings remain enabled. Deprecated functions, conditionals, and division have been migrated to current Sass syntax.
 
 ## Using Docker
 

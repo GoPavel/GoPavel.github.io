@@ -1,3 +1,5 @@
+@use "sass:meta";
+@use "sass:string";
 // Browser Support
 // ===============
 
@@ -67,7 +69,7 @@
 
     @each $_type, $_req in $requirements {
       @each $_i in $_req {
-        $_pass: call(get-function(unquote("#{$_type}-exists")), $_i);
+        $_pass: meta.call(meta.get-function(string.unquote("#{$_type}-exists"), $module: "meta"), $_i);
 
         @if not($_pass) {
           $_fail: true;
@@ -78,7 +80,7 @@
       }
     }
 
-    $_support: if($_fail, false, $_support);
+    $_support: if(sass($_fail): false; else: $_support);
   }
 
   @return $_support;
