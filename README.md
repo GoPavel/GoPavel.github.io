@@ -32,8 +32,21 @@ When you are initially working your website, it is very useful to be able to pre
     brew install node
     gem install bundler
     ```
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `jekyll serve -l -H localhost` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+1. Use Ruby 4.0 and Bundler 2.6.3 (the tested versions). Install Bundler with `gem install bundler -v 2.6.3` if needed.
+1. Install the project dependencies locally:
+    ```bash
+    bundle _2.6.3_ config set --local path vendor/bundle
+    bundle _2.6.3_ install
+    ```
+    Keep `Gemfile.lock` so everyone uses the same dependency versions.
+1. Start the preview:
+    ```bash
+    bundle _2.6.3_ exec jekyll serve --livereload --host 127.0.0.1
+    ```
+    Open <http://127.0.0.1:4000>. The server rebuilds when source files change; restart it after editing `_config.yml`. Press Ctrl+C to stop.
+1. To check a production build, run `bundle _2.6.3_ exec jekyll build`.
+
+This project uses Jekyll 4. In the GitHub repository's **Settings → Pages**, set **Source** to **GitHub Actions**. The workflow in `.github/workflows/pages.yml` builds pull requests and publishes pushes to `master`.
 
 If you are running on Linux it may be necessary to install some additional dependencies prior to being able to run locally: `sudo apt install build-essential gcc make`
 
