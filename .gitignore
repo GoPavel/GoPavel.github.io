@@ -14,3 +14,6 @@ package-lock.json
 # Local Ruby dependencies and Bundler configuration
 .bundle/
 vendor/bundle/
+
+# Local PDF viewer state
+/files/.pdf-view-restore
